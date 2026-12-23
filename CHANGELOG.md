@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [9.1.0](https://github.com/sous-chefs/dhcp/compare/v9.0.0...v9.1.0) (2026-12-23)
+
+
+### Features
+
+* configure DHCP pools and reservations across address families ([#225](https://github.com/sous-chefs/dhcp/issues/225)) ([58fc120](https://github.com/sous-chefs/dhcp/commit/58fc120a80a7ee784c30109bfb60c24fc12240ce))
+
 ## [9.0.0](https://github.com/sous-chefs/dhcp/compare/v8.1.19...v9.0.0) (2026-11-12)
 
 
