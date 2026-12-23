@@ -5,7 +5,13 @@
 
 # <%= @name -%><% if @comment -%> - <%= @comment -%><% end -%>
 shared-network <%= @name %> {
-  <% @subnets.sort.each do |subnet| -%>
+  <% property_collection_sorted(@parameters).each do |key, value| -%>
+  <%= key %><% unless nil_or_empty?(value) -%> <%= value %><% end -%>;
+<% end -%>
+<% property_collection_sorted(@options).each do |key, value| -%>
+  option <%= key %> <%= value %>;
+<% end -%>
+<% @subnets.sort.each do |subnet| -%>
   include "<%= subnet %>";
   <% end -%>
 }

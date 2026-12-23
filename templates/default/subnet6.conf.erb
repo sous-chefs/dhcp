@@ -54,30 +54,24 @@ subnet6 <%= @subnet %>/<%= @prefix %> {
   <% end -%>
 <% end -%>
 
-<% unless nil_or_empty?(@pool) -%>
-<% property_array(@pool).each do |pool| -%>
+<% Array(@pools.is_a?(Hash) ? [@pools] : @pools).each do |entry| -%>
+<% pool = entry.transform_keys(&:to_s) -%>
   pool6 {
-  <% unless nil_or_empty?(pool['range']) -%>
-    # Ranges
-    <% pool['range'].sort.each do |range| -%>
+<% Array(pool['range']).each do |range| -%>
     range6 <%= range %>;
-    <% end -%>
-  <% end -%>
-  <% unless nil_or_empty?(@allow) -%>
-
-    # Allow Access Control
-    <% pool['allow'].sort.each do |allowed| -%>
-    allow <%= allowed %>;
-    <% end -%>
-  <% end -%>
-  <% unless nil_or_empty?(@deny) -%>
-
-    # Deny Access Control
-    <% pool['deny'].sort.each do |denied| -%>
-    deny <%= denied %>;
-    <% end -%>
-  <% end -%>
-  }
 <% end -%>
+<% Array(pool['allow']).each do |allowed| -%>
+    allow <%= allowed %>;
+<% end -%>
+<% Array(pool['deny']).each do |denied| -%>
+    deny <%= denied %>;
+<% end -%>
+<% property_collection_sorted(pool['parameters'] || {}).each do |key, value| -%>
+    <%= key %><% unless nil_or_empty?(value) -%> <%= value %><% end -%>;
+<% end -%>
+<% property_collection_sorted(pool['options'] || {}).each do |key, value| -%>
+    option <%= key %> <%= value %>;
+<% end -%>
+  }
 <% end -%>
 }

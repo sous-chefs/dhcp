@@ -14,11 +14,14 @@ module Dhcp
       end
 
       def property_collection(property)
-        property.map { |p| p.is_a?(Array) ? p : p.split(' ', 2) }
+        property.map do |entry|
+          key, value = entry.is_a?(Array) ? entry : entry.split(' ', 2)
+          [key.to_s, value.is_a?(Array) ? value.join(', ') : value]
+        end
       end
 
       def property_collection_sorted(property)
-        property_collection(property.sort)
+        property_collection(property).sort_by(&:first)
       end
     end
   end

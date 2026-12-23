@@ -43,3 +43,5 @@ end
 Pass the same `hosts` keys with `action :delete` to remove the parent and its
 nested generated fragments. Other files and shared include directories remain
 untouched. No recursive directory deletion is performed.
+
+A group can manage parameters and options without declaring any hosts.

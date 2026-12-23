@@ -47,8 +47,8 @@ property :subnet, String,
 property :netmask, String,
           description: 'Subnet network mask, required for IPv4'
 
-property :prefix, Integer,
-          description: 'Subnet network prefix, required for IPv6'
+property :prefix, Integer, equal_to: (0..128).to_a,
+                           description: 'Subnet network prefix, required for IPv6'
 
 property :parameters, [Hash, Array],
           description: 'Subnet configuration parameters'

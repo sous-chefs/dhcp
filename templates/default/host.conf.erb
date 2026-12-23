@@ -8,8 +8,15 @@ host <%= @name %> {
 <% if @identifier -%>
   <%= @identifier %>;
 <% end -%>
-<% if @address -%>
-  <%= @ip_version.eql?(:ipv6) ? 'fixed-address6' : 'fixed-address' %> <%= @address %>;
+<% if @ip_version == :ipv6 -%>
+<% Array(@address).each do |address| -%>
+  fixed-address6 <%= address %>;
+<% end -%>
+<% Array(@fixed_prefix).each do |prefix| -%>
+  fixed-prefix6 <%= prefix %>;
+<% end -%>
+<% elsif !nil_or_empty?(@address) -%>
+  fixed-address <%= Array(@address).join(', ') %>;
 <% end -%>
 <% unless nil_or_empty?(@parameters) -%>
 

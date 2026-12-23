@@ -38,8 +38,8 @@ property :options, [Hash, Array],
 property :evals, Array,
           description: 'Group conditional eval statements'
 
-property :hosts, Hash,
-          description: 'Group host members'
+property :hosts, Hash, default: {},
+                       description: 'Group host members'
 
 action_class do
   include Dhcp::Cookbook::ResourceHelpers

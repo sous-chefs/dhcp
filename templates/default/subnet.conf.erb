@@ -5,6 +5,9 @@
 
 # <%= @name -%><% if @comment -%> - <%= @comment -%><% end -%>
 subnet <%= @subnet %> netmask <%= @netmask%> {
+<% Array(@range).each do |range| -%>
+  range <%= range %>;
+<% end -%>
   <% unless nil_or_empty?(@parameters) -%>
   # Parameters
   <% property_collection_sorted(@parameters).each do |parameter, value| -%>
@@ -53,7 +56,8 @@ subnet <%= @subnet %> netmask <%= @netmask%> {
 <% unless nil_or_empty?(@pools) -%>
 
   # Pools
-<% property_array(@pools).each do |pool| -%>
+<% property_array(@pools).each do |entry| -%>
+  <% pool = entry.transform_keys(&:to_s) -%>
   pool {
     <% if pool['failover_peer'] -%>
     failover peer "<%= pool['failover_peer'] %>";
@@ -69,7 +73,7 @@ subnet <%= @subnet %> netmask <%= @netmask%> {
 
     # Parameters
     <% property_collection_sorted(pool['parameters']).each do |parameter, value| -%>
-    <%= parameter %> <%= value %>;
+    <%= parameter %><% unless nil_or_empty?(value) -%> <%= value %><% end -%>;
     <% end -%>
     <% end -%>
     <% unless nil_or_empty?(pool['range']) %>
