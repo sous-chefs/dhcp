@@ -82,3 +82,10 @@ end
 Pass the same `subnets` keys with `action :delete` to remove the parent and its
 nested generated fragments. Other files and shared include directories remain
 untouched. No recursive directory deletion is performed.
+
+## Common settings
+
+Set `options` and `parameters` on the network to apply settings before
+including the individual subnet files. Each accepts a hash or array.
+The subnet hash key supplies the network address unless the nested
+properties specify `subnet` explicitly.

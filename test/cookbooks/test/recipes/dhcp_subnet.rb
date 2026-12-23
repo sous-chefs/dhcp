@@ -72,6 +72,7 @@ dhcp_subnet 'dhcpv6_basic' do
     'ddns-domainname' => '"test.domain.local"',
     'default-lease-time' => 28800
   )
+  pools range: '2001:db8:2:1::2:0/112', parameters: { 'default-lease-time' => 1800 }, options: { 'dhcp6.name-servers' => '2001:db8::53' }
   range [
     '2001:db8:2:1::1:0/112',
   ]

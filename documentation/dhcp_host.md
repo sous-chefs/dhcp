@@ -50,3 +50,9 @@ dhcp_host 'IPv6-Host' do
     )
 end
 ```
+
+## Address lists
+
+An array of IPv4 addresses produces one comma-separated reservation. For
+IPv6 use one fixed address per host. Set
+`fixed_prefix` to a prefix or list of prefixes for delegated IPv6 reservations.

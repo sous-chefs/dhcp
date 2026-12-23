@@ -36,7 +36,8 @@ property :group_host, [true, false],
 property :identifier, String,
           description: 'Host identifier, usually MAC or DHCID'
 
-property :address, String,
+property :fixed_prefix, [String, Array]
+property :address, [String, Array],
           description: 'Host assigned address'
 
 property :parameters, [Hash, Array],
@@ -50,6 +51,9 @@ action_class do
 end
 
 action :create do
+  raise ArgumentError, 'IPv6 accepts only one fixed address' if new_resource.ip_version == :ipv6 && Array(new_resource.address).length > 1
+  raise ArgumentError, 'fixed_prefix requires IPv6' if new_resource.fixed_prefix && new_resource.ip_version != :ipv6
+
   template "#{new_resource.conf_dir}/#{new_resource.name}.conf" do
     cookbook new_resource.cookbook
     source new_resource.template
@@ -64,6 +68,7 @@ action :create do
       ip_version: new_resource.ip_version,
       identifier: new_resource.identifier,
       address: new_resource.address,
+      fixed_prefix: new_resource.fixed_prefix,
       parameters: new_resource.parameters,
       options: new_resource.options
     )

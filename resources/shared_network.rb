@@ -29,6 +29,9 @@ property :template, String,
           default: 'shared_network.conf.erb',
           description: 'Template source file'
 
+property :options, [Hash, Array], default: {}
+property :parameters, [Hash, Array], default: {}
+
 property :subnets, Hash,
           description: 'Shared subnets configuration hash'
 
@@ -48,6 +51,7 @@ action :create do
       ip_version new_resource.ip_version
       conf_dir new_resource.conf_dir
       shared_network true
+      subnet subnet.to_s
 
       properties.each { |property, value| send(property, value) }
     end
@@ -66,6 +70,8 @@ action :create do
     variables(
       name: new_resource.name,
       comment: new_resource.comment,
+      options: new_resource.options,
+      parameters: new_resource.parameters,
       subnets: subnets_include
     )
     helpers(Dhcp::Cookbook::TemplateHelpers)
@@ -82,6 +88,7 @@ action :delete do
       ip_version new_resource.ip_version
       conf_dir new_resource.conf_dir
       shared_network true
+      subnet subnet.to_s
       action :delete
     end
   end

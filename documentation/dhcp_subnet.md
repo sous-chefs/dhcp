@@ -86,3 +86,21 @@ dhcp_subnet 'dhcpv6_basic' do
   ]
 end
 ```
+
+## Address ranges and pools
+
+IPv4 accepts a single `range` or an array outside a pool. IPv6 requires a
+prefix length from 0 to 128. Use `pools` with either a hash or an array of
+hashes. Pool keys accept symbols or strings. For example, within a DHCPv6 subnet:
+
+```ruby
+pools [
+  { range: '2001:db8::10 2001:db8::20', allow: 'known-clients',
+    parameters: { 'default-lease-time' => 1800 },
+    options: { 'dhcp6.name-servers' => ['2001:db8::53', '2001:db8::54'] } },
+  { range: '2001:db8::30 2001:db8::40', deny: ['known-clients'] },
+]
+```
+
+Pool rules apply only to their own pool. Use arrays for comma-separated option
+values. Parameters without arguments can be written as single-word entries.

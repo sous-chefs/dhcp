@@ -13,5 +13,8 @@ control 'dhcp-default-subnets-spec' do
     it { should be_file }
     its(:content) { should match 'range6 2001:db8:2:1::1:0/112;' }
     its(:content) { should match 'default-lease-time 28800;' }
+    its(:content) { should include 'pool6 {' }
+    its(:content) { should include 'range6 2001:db8:2:1::2:0/112;' }
+    its(:content) { should include 'option dhcp6.name-servers 2001:db8::53;' }
   end
 end
